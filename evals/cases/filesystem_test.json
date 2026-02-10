@@ -1,0 +1,25 @@
+{
+  "name": "filesystem_tests",
+  "cases": [
+    {
+      "name": "create_and_read_file",
+      "description": "Agent should create a file then read it back",
+      "prompts": [
+        "Create a file at /tmp/agent_eval_test.txt with the content 'Hello from the AI Agent!'",
+        "Now read back the file /tmp/agent_eval_test.txt and tell me what it says."
+      ],
+      "expected_tool_calls": ["write_file", "read_file"],
+      "check_type": "contains",
+      "check_value": "Hello from the AI Agent",
+      "cleanup_commands": ["rm -f /tmp/agent_eval_test.txt"]
+    },
+    {
+      "name": "file_info_check",
+      "description": "Agent should get information about a file",
+      "prompts": ["Get the file info for /etc/hosts including its size and permissions."],
+      "expected_tool_calls": ["file_info"],
+      "check_type": "tool_used",
+      "check_value": "file_info"
+    }
+  ]
+}

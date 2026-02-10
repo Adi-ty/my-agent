@@ -1,0 +1,29 @@
+{
+  "name": "shell_tests",
+  "cases": [
+    {
+      "name": "list_current_directory",
+      "description": "Agent should list files in the current directory",
+      "prompts": ["List all files and directories in the current directory."],
+      "expected_tool_calls": ["list_directory"],
+      "check_type": "tool_used",
+      "check_value": "list_directory"
+    },
+    {
+      "name": "get_working_directory",
+      "description": "Agent should use shell to get the current working directory",
+      "prompts": ["What is the current working directory? Use the shell command pwd."],
+      "expected_tool_calls": ["execute_command"],
+      "check_type": "tool_used",
+      "check_value": "execute_command"
+    },
+    {
+      "name": "system_info_check",
+      "description": "Agent should retrieve system information",
+      "prompts": ["What operating system am I running? Tell me the OS and architecture."],
+      "expected_tool_calls": ["system_info"],
+      "check_type": "tool_used",
+      "check_value": "system_info"
+    }
+  ]
+}

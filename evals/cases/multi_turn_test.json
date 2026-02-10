@@ -1,0 +1,33 @@
+{
+  "name": "multi_turn_tests",
+  "cases": [
+    {
+      "name": "multi_step_file_workflow",
+      "description": "Agent should create a file, read it, modify it, and verify the changes",
+      "prompts": [
+        "Create a file at /tmp/agent_multi_test.txt with the content 'version 1'",
+        "Read /tmp/agent_multi_test.txt and tell me what it says",
+        "Now overwrite /tmp/agent_multi_test.txt with 'version 2' and read it back to confirm"
+      ],
+      "expected_tool_calls": ["write_file", "read_file"],
+      "check_type": "contains",
+      "check_value": "version 2",
+      "cleanup_commands": ["rm -f /tmp/agent_multi_test.txt"]
+    },
+    {
+      "name": "math_calculation",
+      "description": "Agent should use the calculator tool",
+      "prompts": ["What is 2^10 + sqrt(144)? Use the calculate tool."],
+      "expected_tool_calls": ["calculate"],
+      "check_type": "contains",
+      "check_value": "1036"
+    },
+    {
+      "name": "json_parsing",
+      "description": "Agent should parse and query JSON data",
+      "prompts": ["Parse this JSON and tell me the value of 'name': {\"name\": \"Agent\", \"version\": 1, \"tools\": [\"shell\", \"fs\"]}"],
+      "check_type": "contains",
+      "check_value": "Agent"
+    }
+  ]
+}
